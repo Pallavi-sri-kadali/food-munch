@@ -1,0 +1,438 @@
+* {
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+    padding-top: 70px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: #ffffff;
+}
+
+/* Auth pages adjustments */
+.auth-navbar { box-shadow: 0 2px 6px rgba(0,0,0,0.06); padding: 0.4rem 0; }
+
+.auth-navbar .navbar-brand { padding: 0; }
+
+.auth-navbar .food-munch-logo { width: 38px; height: 38px; }
+
+.auth-container { min-height: calc(100vh - 70px); display:flex; align-items:center; justify-content:center; padding: 1.5rem 0; }
+
+.auth-card { padding: 1.6rem; }
+
+@media (max-width: 576px) {
+    .auth-navbar .food-munch-logo { width: 34px; height: 34px; }
+    .auth-container { padding: 1rem 0; }
+    .auth-card { padding: 1rem; }
+}
+.food-munch-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #d0b200;
+    margin-left: 10px;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: #323f4b;
+    font-weight: 500;
+    margin-left: 15px;
+}
+
+.navbar-light .navbar-nav .nav-link i {
+    margin-right: 8px;
+    color: #d0b200;
+    transition: color 150ms ease;
+}
+
+/* keep sign-up icon white to match button */
+.navbar .nav-link.btn i { color: #fff; margin-right: 6px; }
+
+.navbar-light .navbar-nav .nav-link:hover {
+    color: #d0b200;
+}
+
+.navbar-light .navbar-nav .nav-link:hover i {
+    color: #b89c00;
+}
+
+/* ===== BANNER ===== */
+.banner-section-bg-container {
+    background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-heading {
+    color: white;
+    font-size: 48px;
+    font-weight: 300;
+}
+
+.banner-caption {
+    color: #f5f7fa;
+    font-size: 24px;
+}
+
+/* ===== BUTTONS ===== */
+.custom-button {
+    background: linear-gradient(90deg,#ffb94a 0%, #d0b200 100%);
+    color: white;
+    border: none;
+    min-width: 140px;
+    height: 46px;
+    border-radius: 10px;
+    margin: 6px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    box-shadow: 0 8px 18px rgba(208,178,0,0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight:700;
+}
+
+.custom-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(208,178,0,0.22);
+}
+
+.custom-outline-button {
+    background-color: transparent;
+    color: #d0b200;
+    border: 2px solid #d0b200;
+    min-width: 140px;
+    height: 46px;
+    border-radius: 10px;
+    margin: 6px;
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight:700;
+}
+
+.custom-outline-button:hover {
+    background-color: #d0b200;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Primary button for forms */
+.btn-primary-custom {
+    background: linear-gradient(90deg,#ffb94a 0%, #d0b200 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight:700;
+    box-shadow: 0 8px 18px rgba(208,178,0,0.14);
+}
+
+.btn-primary-custom:hover { filter: brightness(0.96); }
+
+/* Adjust auth logo size */
+.auth-navbar .food-munch-logo { width: 46px; height: 46px; }
+
+@media (max-width: 576px) {
+    .auth-navbar .food-munch-logo { width: 40px; height: 40px; }
+}
+
+/* ===== SECTIONS ===== */
+.wcu-section {
+    background-color: #f9fbfe;
+}
+
+.wcu-section-heading {
+    color: #183b56;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.follow-us-icon-container {
+    background-color: #faf7e8;
+    width: 80px;
+    height: 80px;
+    border-radius: 40px;
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+/* Banner buttons responsive */
+.banner-buttons .custom-button,
+.banner-buttons .custom-outline-button {
+    min-width: 140px;
+}
+
+/* Banner-specific button styles */
+.banner-order-btn {
+    background: linear-gradient(90deg, #ffd54a 0%, #d0b200 100%);
+    color: #fff;
+    padding: 0.6rem 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(208,178,0,0.18);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.banner-order-btn i {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.banner-order-btn:hover, .banner-order-btn:focus {
+    transform: translateY(-4px);
+    filter: brightness(0.95);
+    box-shadow: 0 16px 36px rgba(208,178,0,0.26);
+    text-decoration: none;
+}
+
+.banner-order-btn:active { transform: translateY(-2px); }
+
+.banner-explore-btn {
+    background: transparent;
+    color: #d0b200;
+    border: 2px solid #d0b200;
+    padding: 0.55rem 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.banner-explore-btn i { margin-right: 10px; font-size: 15px; }
+
+.banner-explore-btn:hover, .banner-explore-btn:focus {
+    background: #d0b200;
+    color: #fff;
+    transform: translateY(-4px);
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .banner-buttons {
+        flex-direction: column;
+    }
+
+    .banner-buttons .custom-button, .banner-buttons .custom-outline-button {
+        width: 220px;
+        margin-bottom: 8px;
+    }
+
+    .banner-order-btn, .banner-explore-btn { width: 220px; justify-content: center; }
+}
+
+.auth-card .alert { margin-top: 12px; }
+
+/* Center follow us section vertically */
+.follow-us-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 20px 0;
+}
+
+.follow-us-section .container {
+    /* keep container normal block so col-12 stacks as expected */
+}
+
+.follow-us-section-heading {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.follow-us-icons-row {
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .follow-us-section { min-height: 160px; }
+    .follow-us-section-heading { font-size: 22px; }
+}
+
+@media (max-width: 576px) {
+    .follow-us-icon-container { width: 64px; height: 64px; border-radius: 32px; }
+}
+/* Image styles */
+.wcu-card-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.payment-card-img {
+    height: 28px;
+    margin-right: 12px;
+    object-fit: contain;
+}
+
+.order-now-btn {
+    width: 140px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.order-now-btn:hover {
+    background-color: #b89c00;
+    color: #fff;
+}
+
+.thanking-customers-section-img {
+    width: 100%;
+    max-height: 360px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .thanking-customers-section-img {
+        max-height: 220px;
+    }
+} 
+
+.order-modal-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Healthy / Delivery images */
+.healthy-food-section-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.delivery-and-payment-section-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .order-now-btn {
+        width: 100%;
+    }
+
+    .healthy-food-section-img {
+        max-height: 260px;
+    }
+
+    .delivery-and-payment-section-img {
+        max-height: 260px;
+    }
+}
+
+/* ===== FOOTER ===== */
+.footer-section {
+    background-color: #0d2436;
+}
+
+.footer-section-mail-id,
+.footer-section-address {
+    color: #959ead;
+}
+
+/* ===== RESPONSIVE ===== */
+.navbar {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.menu-item-image {
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.menu-item-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+} 
+
+.menu-card-title {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.menu-item-link {
+    margin-top: auto;
+    color: #d0b200;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .menu-item-image {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .banner-heading {
+        font-size: 32px;
+    }
+
+    .banner-caption {
+        font-size: 18px;
+    }
+
+    .banner-section-bg-container {
+        height: 60vh;
+        padding-top: 30px;
+    }
+
+    .menu-item-card {
+        padding: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .banner-heading {
+        font-size: 56px;
+    }
+
+    .banner-caption {
+        font-size: 28px;
+    }
+}

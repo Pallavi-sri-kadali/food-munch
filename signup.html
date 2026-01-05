@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <title>Sign Up - Food Munch</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light auth-navbar bg-white">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046786.png" class="food-munch-logo" alt="Food Munch Logo">
+                <span class="brand-name">Food Munch</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container auth-container">
+        <div class="card p-4 auth-card" style="max-width:520px; width:100%;">
+            <h3 class="mb-3">Create an account</h3>
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="firstName">First name</label>
+                        <input type="text" class="form-control" id="firstName" required>
+                        <div class="invalid-feedback">Please enter your first name.</div>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="lastName">Last name</label>
+                        <input type="text" class="form-control" id="lastName" required>
+                        <div class="invalid-feedback">Please enter your last name.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                        <div class="invalid-feedback">Password must be at least 6 characters and include a number.</div>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmPassword" required>
+                        <div class="invalid-feedback">Passwords must match.</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-block btn-primary-custom">Sign Up</button> 
+            </form>
+            <p class="mt-3">Already have an account? <a href="login.html">Login</a></p>
+            <div id="authSuccess" class="mt-3"></div>
+        </div>
+    </div>
+
+    <script>
+    // Signup form validation
+    (function(){
+      function validateEmail(email){
+        var re = /^(([^<>()\[\]\\.,;:\s@\"]+(\.[^<>()\[\]\\.,;:\s@\"]+)*)|(".+"))@(([^<>()[\]\\.,;:\s@\"]+\.)+[^<>()[\]\\.,;:\s@\"]{2,})$/i;
+        return re.test(String(email).toLowerCase());
+      }
+      function hasNumber(myString) { return /\d/.test(myString); }
+
+      var form = document.querySelector('form');
+      var firstName = document.getElementById('firstName');
+      var lastName = document.getElementById('lastName');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var confirmPassword = document.getElementById('confirmPassword');
+      var successBox = document.getElementById('authSuccess');
+
+      function clearErrors(){
+        [firstName,lastName,email,password,confirmPassword].forEach(function(el){ el.classList.remove('is-invalid'); });
+        successBox.innerHTML = '';
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearErrors();
+        var valid = true;
+        if(!firstName.value.trim()){ firstName.classList.add('is-invalid'); valid = false; }
+        if(!lastName.value.trim()){ lastName.classList.add('is-invalid'); valid = false; }
+        if(!validateEmail(email.value.trim())){ email.classList.add('is-invalid'); valid = false; }
+        if(password.value.trim().length < 6 || !hasNumber(password.value.trim())){ password.classList.add('is-invalid'); valid = false; }
+        if(confirmPassword.value !== password.value){ confirmPassword.classList.add('is-invalid'); valid = false; }
+
+        if(valid){
+          successBox.innerHTML = '<div class="alert alert-success" role="alert">Account created (validation only).</div>';
+          form.reset();
+        }
+      });
+    })();
+    </script>
+
+</body>
+
+</html>

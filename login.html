@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <title>Login - Food Munch</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light auth-navbar bg-white">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046786.png" class="food-munch-logo" alt="Food Munch Logo">
+                <span class="brand-name">Food Munch</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container auth-container">
+        <div class="card p-4 auth-card" style="max-width:420px; width:100%;">
+            <h3 class="mb-3">Welcome back</h3>
+            <form>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+                <button type="submit" class="btn btn-block btn-primary-custom">Login</button>
+            </form>
+            <p class="mt-3">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+                    <div id="authSuccess" class="mt-3"></div>
+            </div>
+        </div>
+
+    <script>
+    // Login form validation
+    (function(){
+      function validateEmail(email){
+        var re = /^(([^<>()\[\]\\.,;:\s@\"]+(\.[^<>()\[\]\\.,;:\s@\"]+)*)|(".+"))@(([^<>()[\]\\.,;:\s@\"]+\.)+[^<>()[\]\\.,;:\s@\"]{2,})$/i;
+        return re.test(String(email).toLowerCase());
+      }
+
+      var form = document.querySelector('form');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var successBox = document.getElementById('authSuccess');
+
+      function clearErrors(){
+        [email,password].forEach(function(el){ el.classList.remove('is-invalid'); });
+        successBox.innerHTML = '';
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearErrors();
+        var valid = true;
+        if(!validateEmail(email.value.trim())){ email.classList.add('is-invalid'); valid = false; }
+        if(password.value.trim().length < 6){ password.classList.add('is-invalid'); valid = false; }
+
+        if(valid){
+          successBox.innerHTML = '<div class="alert alert-success" role="alert">Login successful (validation only).</div>';
+          form.reset();
+        }
+      });
+    })();
+    </script>
+
+</body>
+
+</html>
